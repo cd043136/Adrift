@@ -18,6 +18,7 @@ import com.odtheking.odin.utils.sendCommand
 import dev.cd.adrift.events.SlayerEvent
 import dev.cd.adrift.utils.Category
 import dev.cd.adrift.utils.SlayerUtils
+import dev.cd.adrift.utils.adriftMessage
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 import java.util.concurrent.CopyOnWriteArrayList
@@ -49,7 +50,7 @@ object VampireSplits : Module(
     )
     private val resetPb by ActionSetting("Reset PB", "Clears the total kill-time best.") {
         totalPb.reset()
-        modMessage("Vampire PB reset")
+        adriftMessage("Vampire PB reset")
     }
 
     // TODO: lootshare detection/solo only pb
@@ -193,9 +194,17 @@ object VampireSplits : Module(
         if (splits.isEmpty()) return
 
         val killSeconds = splits.sumOf { it.ticks * TICK_SECONDS }
-        totalPb.time("total", killSeconds.toFloat(), "s§7!", "§6Total time §7took §6", sendMessage = true)
+        reportTotal(killSeconds.toFloat())
 
         printSummary(killSeconds)
+    }
+
+    private fun reportTotal(seconds: Float) {
+        val oldPb = totalPb.get("total") ?: 9999f
+        totalPb.time("total", seconds, "s§7!", "§6Total time §7took §6", sendMessage = false)
+
+        val pbText = if (oldPb > seconds) "§7(§d§lNew PB§r§7) Old PB was §8$oldPb" else "§8(§7$oldPb§8)"
+        adriftMessage("§6Total time §7took §6${seconds}s§7! $pbText")
     }
 
     private fun printSummary(killSeconds: Double) {
