@@ -1,9 +1,6 @@
 package dev.cd.adrift.features.impl.rift
 
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.utils.Color
 import com.odtheking.odin.utils.Colors
 import com.odtheking.odin.utils.render.drawLine

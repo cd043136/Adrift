@@ -1,14 +1,9 @@
 package dev.cd.adrift.utils
 
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.utils.Color
 import com.odtheking.odin.utils.render.CustomRenderType
 import net.minecraft.client.Minecraft
-//? if <26.2
-//import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -52,7 +47,6 @@ object RenderUtils {
     /** Every four [vertices] make one quad. */
     fun RenderExtractEvent.drawQuads(vertices: List<Vec3>, colour: Color, depth: Boolean = false) {
         if (vertices.size < 4) return
-        //? if >=26.2 {
         val camera = Minecraft.getInstance().gameRenderer.mainCamera().position()
         val opaque = colour.alphaFloat >= 0.999f
         val renderType = when {
@@ -61,22 +55,12 @@ object RenderUtils {
             opaque -> CustomRenderType.QUADS_ESP
             else -> CustomRenderType.QUADS_TRANSLUCENT_ESP
         }
-        //?} else {
-        /*val camera = Minecraft.getInstance().gameRenderer.mainCamera.position()
-        val renderType = if (depth) RenderTypes.debugFilledBox() else CustomRenderType.QUADS_ESP
-        *///?}
         val rgba = colour.rgba
         val cx = camera.x
         val cy = camera.y
         val cz = camera.z
 
-        //? if >=26.2 {
         context.submitNodeCollector().submitCustomGeometry(context.poseStack(), renderType) { pose, buffer ->
-        //?} else {
-        /*val buffer = context.bufferSource().getBuffer(renderType)
-        val pose = context.poseStack().last()
-        run {
-        *///?}
             for (v in vertices) {
                 buffer.addVertex(pose, (v.x - cx).toFloat(), (v.y - cy).toFloat(), (v.z - cz).toFloat()).setColor(rgba)
             }

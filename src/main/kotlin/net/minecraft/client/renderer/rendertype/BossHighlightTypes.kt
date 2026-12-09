@@ -11,20 +11,13 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import net.minecraft.client.renderer.BindGroupLayouts
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.oit.OitPipelineSet
-//?} elif >=26.2 {
+//?} else {
 /*import com.mojang.blaze3d.PrimitiveTopology
 import com.mojang.blaze3d.pipeline.BlendFunction
 import com.mojang.blaze3d.pipeline.ColorTargetState
 import com.mojang.blaze3d.pipeline.DepthStencilState
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import net.minecraft.client.renderer.BindGroupLayouts
-*///?} else {
-/*import com.mojang.blaze3d.pipeline.BlendFunction
-import com.mojang.blaze3d.pipeline.ColorTargetState
-import com.mojang.blaze3d.pipeline.DepthStencilState
-import com.mojang.blaze3d.pipeline.RenderPipeline
-import com.mojang.blaze3d.shaders.UniformType
-import com.mojang.blaze3d.vertex.VertexFormat
 *///?}
 import net.minecraft.resources.Identifier
 import net.minecraft.util.Util
@@ -80,23 +73,13 @@ object BossHighlightTypes {
         .build()
     //?} else {
     /*private val FILL_PIPELINE: RenderPipeline = RenderPipeline.builder()
-        //? if >=26.2 {
         .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
         .withBindGroupLayout(BindGroupLayouts.PROJECTION)
-        //?} else {
-        /*.withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER)
-        .withUniform("Projection", UniformType.UNIFORM_BUFFER)
-        *///?}
         .withVertexShader(Identifier.fromNamespaceAndPath("adrift", "core/bosshighlight_fill"))
         .withFragmentShader(Identifier.fromNamespaceAndPath("adrift", "core/bosshighlight_fill"))
-        //? if >=26.2 {
         .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
         .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
         .withPrimitiveTopology(PrimitiveTopology.QUADS)
-        //?} else {
-        /*.withSampler("Sampler0")
-        .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
-        *///?}
         .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
         .withDepthStencilState(DepthStencilState.DEFAULT)
         .withCull(false)
@@ -110,23 +93,13 @@ object BossHighlightTypes {
      * scene depth actually occludes.
      */
     private val OUTLINE_DEPTH_PIPELINE: RenderPipeline = RenderPipeline.builder()
-        //? if >=26.2 {
         .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
         .withBindGroupLayout(BindGroupLayouts.PROJECTION)
-        //?} else {
-        /*.withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER)
-        .withUniform("Projection", UniformType.UNIFORM_BUFFER)
-        *///?}
         .withVertexShader("core/rendertype_outline")
         .withFragmentShader("core/rendertype_outline")
-        //? if >=26.2 {
         .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
         .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
         .withPrimitiveTopology(PrimitiveTopology.QUADS)
-        //?} else {
-        /*.withSampler("Sampler0")
-        .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
-        *///?}
         .withDepthStencilState(DepthStencilState.DEFAULT)
         .withCull(false)
         .withLocation("pipeline/bosshighlight_outline_depth")

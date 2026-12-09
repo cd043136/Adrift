@@ -1,20 +1,13 @@
 package dev.cd.adrift.features.impl.rift
 
-//? if >=26.2 {
 import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
-//?} else
-//import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
 import com.odtheking.odin.clickgui.settings.impl.SelectorSetting
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Color
-//? if >=26.2
 import com.odtheking.odin.utils.render.BoxStyle
 import com.odtheking.odin.utils.render.drawStyledBox
 import com.odtheking.odin.utils.renderBoundingBox
@@ -47,18 +40,10 @@ object BossHighlight : Module(
         default = false,
         desc = "Change colour when it's steakable, overrides Dynamic colour"
     )
-    //? if >=26.2 {
     private enum class RenderMode(private val label: String, val boxStyle: BoxStyle?) {
         FILLED("Filled", BoxStyle.FILLED),
         BOX("Box", BoxStyle.OUTLINE),
         FILLED_BOX("Filled Box", BoxStyle.FILLED_OUTLINE),
-    //?} else {
-    /*// Odin 0.3.4 takes the box style as an index (filled, outline, filled outline)
-    private enum class RenderMode(private val label: String, val boxStyle: Int?) {
-        FILLED("Filled", 0),
-        BOX("Box", 1),
-        FILLED_BOX("Filled Box", 2),
-    *///?}
         OUTLINE("Outline", null),
         CUSTOM("Custom", null);
 
@@ -67,21 +52,11 @@ object BossHighlight : Module(
         override fun toString() = label
     }
 
-    //? if >=26.2 {
     private val mode by SelectorSetting(
         name = "Render Mode",
         default = RenderMode.BOX,
         desc = ""
     )
-    //?} else {
-    /*private val modeIndex by SelectorSetting(
-        name = "Render Mode",
-        default = "Box",
-        options = RenderMode.entries.map { it.toString() },
-        desc = ""
-    )
-    private val mode: RenderMode get() = RenderMode.entries[modeIndex]
-    *///?}
 
     private val defaultColour by ColorSetting(
         "Default colour",

@@ -92,10 +92,7 @@ object SlayerDrops : Module(
                     rebuilt.append(Component.literal(out).withStyle(piece.style))
                 }
                 cancel()
-                //? if >=26.2 {
                 mc.schedule { mc.gui.hud.chat.addClientSystemMessage(rebuilt) }
-                //?} else
-                //mc.schedule { mc.gui.chat.addClientSystemMessage(rebuilt) }
                 displayRenamed = true
             }
 

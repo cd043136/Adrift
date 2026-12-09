@@ -3,10 +3,7 @@ package dev.cd.adrift.features.impl.rift
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.events.LevelEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
@@ -32,10 +29,7 @@ import net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket
 import net.minecraft.network.protocol.game.VecDeltaCodec
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
-//? if >=26.2 {
 import net.minecraft.world.entity.EntityTypes
-//?} else
-//import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.PositionMoveRotation
 import net.minecraft.world.entity.Relative
 import net.minecraft.world.phys.Vec3
@@ -59,10 +53,7 @@ object CustomTwinclaws : Module(
     description = "Draws Twinclaws as a 3D crescent instead of falling blocks."
 ) {
     private val colour by ColorSetting("Colour", default = Color("ff303050"), allowAlpha = true, desc = "Fill of the crescent. Edges use it at full opacity.")
-    //? if >=26.2 {
     private val lineWidth by NumberSetting("Line Width", 3.0, 1.0..8.0, 0.5, desc = "Width of the crescent edges.")
-    //?} else
-    //private val lineWidth by NumberSetting("Line Width", 3.0, 1.0, 8.0, 0.5, desc = "Width of the crescent edges.")
     private val hideBlocks by BooleanSetting("Hide Blocks", true, desc = "Hides the falling blocks the claw is made of.")
 
     private const val BLOCKS_PER_CLAW = 14
@@ -159,10 +150,7 @@ object CustomTwinclaws : Module(
 
     init {
         onReceive<ClientboundAddEntityPacket> {
-            //? if >=26.2 {
             if (type != EntityTypes.FALLING_BLOCK) return@onReceive
-            //?} else
-            //if (type != EntityType.FALLING_BLOCK) return@onReceive
             val v = movement
             if (abs(v.y) > 1.0e-3) return@onReceive
             val speed = sqrt(v.x * v.x + v.z * v.z)

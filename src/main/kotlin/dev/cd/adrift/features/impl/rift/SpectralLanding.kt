@@ -2,10 +2,7 @@ package dev.cd.adrift.features.impl.rift
 
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.events.LevelEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
@@ -28,10 +25,7 @@ import net.minecraft.network.protocol.game.ClientboundMoveEntityPacket
 import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket
 import net.minecraft.network.protocol.game.VecDeltaCodec
-//? if >=26.2 {
 import net.minecraft.world.entity.EntityTypes
-//?} else
-//import net.minecraft.world.entity.EntityType
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import java.util.concurrent.ConcurrentHashMap
@@ -92,10 +86,7 @@ object SpectralLanding : Module(
 
     init {
         onReceive<ClientboundAddEntityPacket> {
-            //? if >=26.2 {
             if (type != EntityTypes.ARMOR_STAND) return@onReceive
-            //?} else
-            //if (type != EntityType.ARMOR_STAND) return@onReceive
             val id = id
             val spawn = Vec3(x, y, z)
             mc.execute { if (enabled && LocationUtils.currentArea == Island.Rift) candidates[id] = Candidate(spawn, tick) }

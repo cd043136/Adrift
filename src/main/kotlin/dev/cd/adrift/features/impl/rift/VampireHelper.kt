@@ -1,17 +1,11 @@
 package dev.cd.adrift.features.impl.rift
 
-//? if >=26.2 {
 import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
-//?} else
-//import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.LevelEvent
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
@@ -79,12 +73,7 @@ object VampireHelper : Module(
     private val twinclawsDelay by NumberSetting(
         "Delay",
         default = 0,
-        //? if >=26.2 {
         range = 0..1000,
-        //?} else {
-        /*min = 0,
-        max = 1000,
-        *///?}
         increment = 10,
         desc = "Delay before the alert",
         unit = "ms"

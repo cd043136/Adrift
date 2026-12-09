@@ -2,10 +2,7 @@ package dev.cd.adrift.features.impl.rift
 
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Color
@@ -29,19 +26,11 @@ object ClotgoyleTracer : Module(
     description = "Draws a tracer from your crosshair to nearby clotgoyles."
 ) {
     private val colour by ColorSetting("Line Colour", default = Color("ff0000ff"), allowAlpha = true, desc = "Colour of the tracer line.")
-    //? if >=26.2 {
     private val lineWidth by NumberSetting("Line Width", 3.0, 1.0..8.0, 0.5, desc = "Thickness of the tracer line.")
-    //?} else
-    //private val lineWidth by NumberSetting("Line Width", 3.0, 1.0, 8.0, 0.5, desc = "Thickness of the tracer line.")
     private val maxDistance by NumberSetting(
         "Max Distance",
         10,
-        //? if >=26.2 {
         3..16,
-        //?} else {
-        /*3,
-        16,
-        *///?}
         1,
         desc = "Only draws tracers to clotgoyles this close.",
         unit = " blocks"
@@ -54,10 +43,7 @@ object ClotgoyleTracer : Module(
             if (LocationUtils.currentArea != Island.Rift) return@on
             val player = mc.player ?: return@on
             val level = mc.level ?: return@on
-            //? if >=26.2 {
             val camera = mc.gameRenderer.mainCamera()
-            //?} else
-            //val camera = mc.gameRenderer.mainCamera
             val forward = camera.forwardVector()
             val cam = camera.position().add(forward.x() * 0.5, forward.y() * 0.5, forward.z() * 0.5)
             val eye = player.eyePosition

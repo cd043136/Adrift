@@ -14,10 +14,7 @@ import net.minecraft.client.player.RemotePlayer
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.Entity
-//? if >=26.2 {
 import net.minecraft.world.entity.EntityTypes
-//?} else
-//import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.level.Level
 
@@ -42,10 +39,7 @@ object SlayerUtils {
         on<LevelEvent.Load> { reset() }
 
         onReceive<ClientboundAddEntityPacket> { // new slayer armorstand shenanigans
-            //? if >=26.2 {
             if (type != EntityTypes.PLAYER) return@onReceive
-            //?} else
-            //if (type != EntityType.PLAYER) return@onReceive
             val id = id
             val now = System.currentTimeMillis()
             Minecraft.getInstance().execute {

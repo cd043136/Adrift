@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-//? if >=26.2 {
 /^*
  * Copies scene depth into the outline target before the outline pass.
  * The outline pass runs after all solid and translucent features, so `main`
@@ -23,20 +22,4 @@ public abstract class FeatureRenderDispatcherMixin {
         RenderDepth.copySceneDepth();
     }
 }
-//?} else {
-/^/^¹*
- * Seeds outline depth before solid draws flush.
- * Runs after opaque terrain is already in `main` depth but before any solid
- * feature (including our textured outline first pass) draws, so walls
- * occlude glow even though entities are not in the copied depth yet.
- ¹^/
-@Mixin(FeatureRenderDispatcher.class)
-public abstract class FeatureRenderDispatcherMixin {
-
-    @Inject(method = "renderSolidFeatures", at = @At("HEAD"))
-    private void adrift$seedOutlineDepth(CallbackInfo ci) {
-        RenderDepth.copySceneDepth();
-    }
-}
-^///?}
 *///?}

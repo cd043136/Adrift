@@ -1,17 +1,11 @@
 package dev.cd.adrift.features.impl.rift
 
-//? if >=26.2 {
 import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
-//?} else
-//import com.odtheking.odin.clickgui.settings.Setting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.LevelEvent
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.events.core.onReceive
@@ -72,12 +66,7 @@ object ManiaHelper : Module(
     private val renderRadius by NumberSetting(
         "Render radius",
         MAX_RENDER_RADIUS,
-        //? if >=26.2 {
         3..MAX_RENDER_RADIUS,
-        //?} else {
-        /*3,
-        MAX_RENDER_RADIUS,
-        *///?}
         1,
         desc = "Only render columns this close to you, max renders the whole pattern",
         unit = " blocks"
@@ -92,10 +81,7 @@ object ManiaHelper : Module(
         default = true,
         desc = "Traces the edge of each ring, following steps and slabs; the safe ring glows"
     )
-    //? if >=26.2 {
     private val outlineWidth by NumberSetting("Outline width", 2.0, 0.5..5.0, 0.25, desc = "Thickness of the outline")
-    //?} else
-    //private val outlineWidth by NumberSetting("Outline width", 2.0, 0.5, 5.0, 0.25, desc = "Thickness of the outline")
         .withDependency { outline }
     private val lootshare by BooleanSetting(
         "Lootshare boss",

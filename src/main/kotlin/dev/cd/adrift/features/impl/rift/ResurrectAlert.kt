@@ -2,10 +2,7 @@ package dev.cd.adrift.features.impl.rift
 
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
-//? if >=26.2 {
 import com.odtheking.odin.events.RenderExtractEvent
-//?} else
-//import dev.cd.adrift.utils.RenderExtractEvent
 import com.odtheking.odin.events.LevelEvent
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
@@ -77,10 +74,7 @@ object ResurrectAlert : Module(
             val boss = SlayerUtils.boss ?: return@on
             val level = mc.level ?: return@on
 
-            //? if >=26.2 {
             val camera = mc.gameRenderer.mainCamera()
-            //?} else
-            //val camera = mc.gameRenderer.mainCamera
             val forward = camera.forwardVector()
             val cam = camera.position().add(forward.x() * 0.5, forward.y() * 0.5, forward.z() * 0.5)
             val line = colour.copy().apply { alphaFloat = 1f }

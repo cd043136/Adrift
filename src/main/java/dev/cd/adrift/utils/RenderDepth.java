@@ -50,10 +50,7 @@ public final class RenderDepth {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return false;
         RenderTarget outline = ((LevelRendererMixin) mc.levelRenderer).adrift$getEntityOutlineTarget();
-        //? if >=26.2 {
         RenderTarget main = mc.gameRenderer.mainRenderTarget();
-        //?} else
-        //RenderTarget main = mc.getMainRenderTarget();
         if (outline == null || main == null) return false;
         if (outline.width <= 0 || outline.height <= 0) return false;
         if (outline.width != main.width || outline.height != main.height) return false;

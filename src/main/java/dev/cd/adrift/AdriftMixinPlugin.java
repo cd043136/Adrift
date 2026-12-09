@@ -22,8 +22,6 @@ public final class AdriftMixinPlugin implements IMixinConfigPlugin {
         List<String> mixins = new ArrayList<>();
         //? if <26.3
         //mixins.add("FeatureRenderDispatcherMixin");
-        //? if <26.2
-        //mixins.add("OutlineBufferSourceMixin");
         return mixins;
     }
 

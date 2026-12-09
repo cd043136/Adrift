@@ -8,7 +8,7 @@ jobs:
       matrix:
         java: [ 25 ]
         # quoted so YAML doesn't read them as numbers
-        minecraft: [ '26.1', '26.2', '26.3' ]
+        minecraft: [ '26.2', '26.3' ]
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
