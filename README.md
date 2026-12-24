@@ -76,6 +76,10 @@ Announce when you reach specific mania phase(s), useful for lootsharing
 - **Ichor line**
   - Draws an indicator from boss to ichor so you don't miss it
   - Support for other people's boss
+- **Boss HUD**
+  - Movable HUD with your boss's timer, attacks, name and HP
+  - Choose which elements to show (timer, Mania, Twinclaws, Spectral, Resurrect, name, HP, ...)
+  - Option to hide the vanilla nametag above your boss so only the HUD shows
 
 ![](https://cdn.modrinth.com/data/KMvVDXMP/images/e37d2bd5825b46dd285f70a093f66b66fd892ccc.png)
 </details>

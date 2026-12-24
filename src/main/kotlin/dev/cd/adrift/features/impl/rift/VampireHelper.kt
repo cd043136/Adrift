@@ -3,6 +3,7 @@ package dev.cd.adrift.features.impl.rift
 import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.ColorSetting
+import com.odtheking.odin.clickgui.settings.impl.DropdownSetting
 import com.odtheking.odin.clickgui.settings.impl.NumberSetting
 import com.odtheking.odin.events.LevelEvent
 import com.odtheking.odin.events.RenderExtractEvent
@@ -19,6 +20,7 @@ import com.odtheking.odin.utils.skyblock.Island
 import com.odtheking.odin.utils.skyblock.LocationUtils
 import com.odtheking.odin.utils.texture
 import dev.cd.adrift.events.SlayerEvent
+import dev.cd.adrift.features.impl.rift.BossHudText.Part
 import dev.cd.adrift.utils.Category
 import dev.cd.adrift.utils.RenderUtils.drawFilledQuad
 import dev.cd.adrift.utils.SlayerUtils
@@ -79,30 +81,121 @@ object VampireHelper : Module(
         unit = "ms"
     ).withDependency { twinclawsAlert.enabled }
 
-    private val bossHudExample = listOf(
-        Component.literal("§c02:41 §5§lMANIA §b14.8s §6§lTWINCLAWS §b1.6s"),
-        Component.literal("§4☠ §cBloodfiend V §a2,356§c❤")
+    private val bossHudExampleTimer = Component.literal("§c02:41 §5§lMANIA §b14.8s §6§lTWINCLAWS §b1.6s")
+    private val bossHudExampleName = Component.literal("§4☠ §cBloodfiend V §a2,356§c❤")
+
+    // used to size the HUD
+    private val bossHudTimerReferences = listOf(
+        bossHudExampleTimer,
+        Component.literal("§c02:41 §d§lSPECTRAL §b0.9s"),
+        Component.literal("§c02:41 §4§lRESURRECT §b3.4s"),
+        Component.literal("§c02:41 §9§lIMPEL §b3.0s"),
+        Component.literal("§c02:41 §e§lKILLER SPRING §b14.2s")
     )
+    private val bossHudPlaceholder = Component.literal("§7Boss HUD (every element is hidden)")
 
     private val bossHud by HUD("Boss HUD", desc = "Shows your boss's timer and nametag") { example ->
-        val lines = if (example) bossHudExample
+        val (timerLine, nameLine) = if (example) bossHudExampleTimer to bossHudExampleName
         else {
             val boss = SlayerUtils.boss?.takeIf { it.isAlive } ?: return@HUD 0 to 0
-            listOfNotNull(bossStand(boss, 2)?.customName, bossStand(boss, 1)?.customName)
+            bossStand(boss, 2)?.customName to bossStand(boss, 1)?.customName
         }
-        if (lines.isEmpty()) return@HUD 0 to 0
+
+        val lines = listOfNotNull(visibleBossLine(timerLine, timer = true), visibleBossLine(nameLine, timer = false))
+        if (lines.isEmpty()) {
+            if (!example) return@HUD 0 to 0
+
+            // keep something to drag in the HUD editor
+            text(bossHudPlaceholder.visualOrderText, 0, 0, Colors.WHITE)
+            return@HUD mc.font.width(bossHudPlaceholder) to BOSS_HUD_LINE_HEIGHT
+        }
 
         // fixed width so the centre doesn't shift as the timer text changes length
-        val width = bossHudExample.maxOf { mc.font.width(it) }
+        val width = maxOf(
+            bossHudTimerReferences.maxOf { reference -> visibleBossLine(reference, timer = true)?.let { mc.font.width(it) } ?: 0 },
+            visibleBossLine(bossHudExampleName, timer = false)?.let { mc.font.width(it) } ?: 0
+        )
         lines.forEachIndexed { i, line ->
             text(line.visualOrderText, (width - mc.font.width(line)) / 2, i * BOSS_HUD_LINE_HEIGHT, Colors.WHITE)
         }
         width to BOSS_HUD_LINE_HEIGHT * lines.size
     }
 
+    private val hideVanillaNametag by BooleanSetting(
+        "Hide Vanilla Nametag",
+        default = false,
+        desc = "Hides the floating name, timer and label above your boss so only the Boss HUD is shown"
+    ).withDependency { bossHud.enabled }
+
+    private val bossHudElements by DropdownSetting(
+        "Boss HUD Elements",
+        desc = "Shows toggles for what the Boss HUD displays"
+    ).withDependency { bossHud.enabled }
+
+    private val showTimer by BooleanSetting(
+        "Show Timer",
+        default = true,
+        desc = "Slayer timer, e.g. 02:41"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showMania by BooleanSetting(
+        "Show Mania",
+        default = true,
+        desc = "Mania and its countdown"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showTwinclaws by BooleanSetting(
+        "Show Twinclaws",
+        default = true,
+        desc = "Twinclaws and its countdown"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showSpectral by BooleanSetting(
+        "Show Spectral",
+        default = true,
+        desc = "Spectral and its countdown"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showResurrect by BooleanSetting(
+        "Show Resurrect",
+        default = true,
+        desc = "Resurrect and its countdown"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showImpel by BooleanSetting(
+        "Show Impel",
+        default = true,
+        desc = "Impel and its countdown"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showKillerSpring by BooleanSetting(
+        "Show Killer Spring",
+        default = true,
+        desc = "Killer Spring and its countdown"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showBossIcon by BooleanSetting(
+        "Show Boss Icon",
+        default = true,
+        desc = "Symbols in front of the boss name"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showBossName by BooleanSetting(
+        "Show Boss Name",
+        default = true,
+        desc = "Boss name and tier, e.g. Bloodfiend V"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
+    private val showBossHealth by BooleanSetting(
+        "Show Boss HP",
+        default = true,
+        desc = "Boss health"
+    ).withDependency { bossHud.enabled && bossHudElements }
+
     const val ICHOR_TEXTURE = "ewogICJ0aW1lc3RhbXAiIDogMTYxNTg4ODAwMDU1MywKICAicHJvZmlsZUlkIiA6ICI5ZDIyZGRhOTVmZGI0MjFmOGZhNjAzNTI1YThkZmE4ZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTYWZlRHJpZnQ0OCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jMDM0MDkyM2E2ZGU0ODI1YTE3NjgxM2QxMzM1MDNlZmYxODZkYjA4OTZlMzJiNjcwNDkyOGMyYTJiZjY4NDIyIgogICAgfQogIH0KfQ=="
     private const val TWINCLAWS_ALERT_MS = 1500L
     private const val BOSS_HUD_LINE_HEIGHT = 10
+    private const val BOSS_LABEL = "SLAYER BOSS"
     private val ichors: ConcurrentHashMap<Entity, CopyOnWriteArraySet<ArmorStand>> = ConcurrentHashMap()
 
     @Volatile private var wasTwinclaws = false
@@ -243,8 +336,36 @@ object VampireHelper : Module(
         }
     }
 
-    // +1 = nametag, +2 = timer
+    // +1 = nametag, +2 = timer, +3 = "SLAYER BOSS" label
     private fun bossStand(boss: Entity, offset: Int): Entity? = mc.level?.getEntity(boss.id + offset)
+
+    private fun visibleBossLine(line: Component?, timer: Boolean): Component? =
+        line?.let { BossHudText.filter(it, timer, ::isBossHudPartShown) }
+
+    private fun isBossHudPartShown(part: Part): Boolean = when (part) {
+        Part.TIMER -> showTimer
+        Part.MANIA -> showMania
+        Part.TWINCLAWS -> showTwinclaws
+        Part.SPECTRAL -> showSpectral
+        Part.RESURRECT -> showResurrect
+        Part.IMPEL -> showImpel
+        Part.KILLER_SPRING -> showKillerSpring
+        Part.ICON -> showBossIcon
+        Part.NAME -> showBossName
+        Part.HEALTH -> showBossHealth
+    }
+
+    @JvmStatic
+    fun isVanillaNametagHidden(entity: Entity): Boolean {
+        if (entity !is ArmorStand || !enabled || !hideVanillaNametag || !bossHud.enabled) return false
+
+        val boss = SlayerUtils.boss ?: return false
+        return when (entity.id - boss.id) {
+            1, 2 -> true
+            3 -> entity.plainTextName.contains(BOSS_LABEL)
+            else -> false
+        }
+    }
 
     private fun fireTwinclawsAlert() {
         twinclawsAlertUntil = System.currentTimeMillis() + TWINCLAWS_ALERT_MS
