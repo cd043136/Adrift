@@ -102,6 +102,8 @@ Go to [Actions page](https://github.com/cd043136/Adrift/actions) and download th
 <summary>Boss HUD</summary>
 
 - Shows your boss's timer and nametag on screen
+- Choose which elements to show (timer, Mania, Twinclaws, Spectral, Resurrect, name, HP, ...)
+- Option to hide the vanilla nametag above your boss so only the HUD shows
 </details>
 
 ### Party
