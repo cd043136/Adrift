@@ -110,7 +110,7 @@ Every supported Minecraft version is built from the same `src/` with [Stonecutte
 Version-specific code is wrapped in comments such as `//? if >=26.3 {`, and per-version dependencies
 (Fabric API, Odin, ...) live in `stonecutter.properties.toml`.
 
-- `./gradlew buildAll` builds every version into `build/libs/`; `./gradlew :26.2:build` builds one.
+- `./gradlew buildAll` builds every version into `build/libs/odinver/`; `./gradlew :26.2:build` builds one.
 - `./gradlew "Set active project to 26.2"` switches `src/` (and the IDE classpath) to another version.
 - Run `./gradlew "Reset active project"` before committing, so `src/` is committed in its 26.3 state.
 - Mixins that only exist on some versions are registered in `AdriftMixinPlugin` rather than `adrift.mixins.json`.

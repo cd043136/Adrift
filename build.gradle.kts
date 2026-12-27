@@ -92,11 +92,11 @@ tasks {
         options.compilerArgs.addAll(listOf("-Xlint:deprecation", "-Xlint:unchecked"))
     }
 
-    // Collects every version's jar into the root build/libs
+    // Collects every version's jar into the root build/libs/<flavor>
     register<Copy>("collectJar") {
         group = "build"
         from(jar.flatMap { it.archiveFile })
-        into(rootProject.layout.buildDirectory.dir("libs"))
+        into(rootProject.layout.buildDirectory.dir("libs/${prop("mod.flavor")}"))
     }
 
     build {
