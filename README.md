@@ -48,6 +48,14 @@ Announce when you reach specific mania phase(s), useful for lootsharing
 </details>
 
 <details>
+<summary>Scribe Helper</summary>
+
+### Scribe Helper
+- If there are no players within 36 blocks of a scribe during its coal phase it skips it completely, this just helps visualise that
+- Changes colour when another player is inside that radius, or once its beam phase is over and it can be killed
+</details>
+
+<details>
 <summary>Slayer Drops</summary>
 
 ### Slayer Drops

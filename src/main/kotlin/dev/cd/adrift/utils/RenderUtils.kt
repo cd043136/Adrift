@@ -4,6 +4,7 @@ import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.utils.Color
 import com.odtheking.odin.utils.render.CustomRenderType
 import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -44,12 +45,14 @@ object RenderUtils {
     fun tintBoxes(shape: VoxelShape, x: Int, y: Int, z: Int, epsilon: Double = 0.002): List<AABB> =
         shape.toAabbs().map { it.move(x.toDouble(), y.toDouble(), z.toDouble()).inflate(epsilon) }
 
-    /** Every four [vertices] make one quad. */
-    fun RenderExtractEvent.drawQuads(vertices: List<Vec3>, colour: Color, depth: Boolean = false) {
+    /** Every four [vertices] make one quad. Turn off [writeDepth] for overlapping quads on the same plane. */
+    fun RenderExtractEvent.drawQuads(vertices: List<Vec3>, colour: Color, depth: Boolean = false, writeDepth: Boolean = true) {
         if (vertices.size < 4) return
         val camera = Minecraft.getInstance().gameRenderer.mainCamera().position()
         val opaque = colour.alphaFloat >= 0.999f
         val renderType = when {
+            // odin's depth quads z-fight each other since 0.4.0
+            depth && !writeDepth -> RenderTypes.debugQuads()
             depth && opaque -> CustomRenderType.QUADS_OPAQUE
             depth -> CustomRenderType.QUADS_TRANSLUCENT
             opaque -> CustomRenderType.QUADS_ESP
