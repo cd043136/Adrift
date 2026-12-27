@@ -34,5 +34,5 @@ jobs:
       - name: upload release jar
         uses: actions/upload-artifact@v7.0.1
         with:
-          path: build/libs/adrift-*-${{ matrix.minecraft }}.jar
+          path: build/libs/standalone/adrift-*-${{ matrix.minecraft }}.jar
           archive: false
