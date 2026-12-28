@@ -11,10 +11,15 @@ val minecraftVersion = sc.current.version
 version = prop("mod.version")
 
 repositories {
+    fun exclusiveMaven(url: String, group: String) = exclusiveContent {
+        forRepository { maven(url) }
+        filter { includeGroupAndSubgroups(group) }
+    }
+
     mavenCentral()
-    maven("https://jitpack.io")
-    maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
-    maven("https://api.modrinth.com/maven")
+    exclusiveMaven("https://jitpack.io", "com.github.stivais")
+    exclusiveMaven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1", "me.djtheredstoner")
+    exclusiveMaven("https://api.modrinth.com/maven", "maven.modrinth")
 }
 
 dependencies {
