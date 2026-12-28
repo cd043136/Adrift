@@ -11,9 +11,7 @@ import com.odtheking.odin.features.ModuleManager
 import dev.cd.adrift.commands.adriftCommand
 //? if >=26.3 {
 import dev.cd.adrift.features.impl.rift.AdriftClickGUI
-import dev.cd.adrift.features.impl.rift.AdriftHint
 //?}
-import dev.cd.adrift.features.impl.rift.AdriftModule
 import dev.cd.adrift.features.impl.rift.AnnounceMania
 import dev.cd.adrift.features.impl.rift.BeaconSoul
 import dev.cd.adrift.features.impl.rift.BossHighlight
@@ -26,8 +24,11 @@ import dev.cd.adrift.features.impl.rift.ScribeHelper
 import dev.cd.adrift.features.impl.rift.SlayerDrops
 import dev.cd.adrift.features.impl.rift.SpectralLanding
 import dev.cd.adrift.features.impl.rift.TwinclawsFix
+import dev.cd.adrift.features.impl.rift.UpdateChecker
 import dev.cd.adrift.features.impl.rift.VampireHelper
 import dev.cd.adrift.features.impl.rift.VampireSplits
+//? if >=26.3
+import dev.cd.adrift.utils.JoinAlert
 import dev.cd.adrift.utils.SlayerUtils
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
@@ -36,7 +37,7 @@ object Adrift : ClientModInitializer {
 
     // Register modules by adding to the list
     private val modules = listOf(
-        AdriftModule,
+        UpdateChecker,
         //? if >=26.3
         AdriftClickGUI,
         VampireHelper,
@@ -75,9 +76,9 @@ object Adrift : ClientModInitializer {
 
         // Register objects to event bus by adding to the list
         listOf(this, SlayerUtils).forEach { EventBus.subscribe(it) }
+        //? if >=26.3
+        EventBus.subscribe(JoinAlert)
 
         ModuleManager.registerModules(ModuleConfig("Adrift.json"), *modules.toTypedArray())
-        //? if >=26.3
-        ModuleManager.registerModules(ModuleManager.odinConfig, AdriftHint)
     }
 }

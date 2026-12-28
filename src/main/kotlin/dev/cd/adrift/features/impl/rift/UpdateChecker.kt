@@ -1,12 +1,12 @@
 package dev.cd.adrift.features.impl.rift
 
 import com.google.gson.JsonParser
-import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.EventBus
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import dev.cd.adrift.utils.Category
+import dev.cd.adrift.utils.onHypixel
 import dev.cd.adrift.utils.paddedMessage
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.network.chat.ClickEvent
@@ -20,18 +20,13 @@ import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.time.Duration
 
-object AdriftModule : Module(
-    "======== Adrift ========",
+object UpdateChecker : Module(
+    "Check for updates",
+    key = null, // only on/off
     category = Category.RIFT,
-    description = "General Adrift settings",
+    description = "Check for updates every 20min",
     toggled = true
 ) {
-    private val checkUpdates by BooleanSetting(
-        "Check for updates",
-        default = true,
-        desc = "Every 20 mins"
-    )
-
     private const val PROJECT = "adrift-sb"
     private const val CHECK_INTERVAL_MS = 20 * 60 * 1000L
 
@@ -47,7 +42,7 @@ object AdriftModule : Module(
 
     init {
         on<TickEvent.End> {
-            if (!checkUpdates || checking || !onHypixel()) return@on
+            if (checking || !onHypixel()) return@on
             val now = System.currentTimeMillis()
             if (lastCheck != 0L && now - lastCheck < CHECK_INTERVAL_MS) return@on
             lastCheck = now
@@ -56,8 +51,6 @@ object AdriftModule : Module(
 
         if (enabled) EventBus.subscribe(this)
     }
-
-    private fun onHypixel() = mc.player != null && mc.currentServer?.ip?.contains("hypixel", ignoreCase = true) == true
 
     private fun check() {
         checking = true

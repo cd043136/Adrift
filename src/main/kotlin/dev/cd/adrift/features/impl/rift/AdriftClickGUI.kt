@@ -2,14 +2,13 @@ package dev.cd.adrift.features.impl.rift
 
 //? if >=26.3 {
 import com.mojang.blaze3d.platform.InputConstants
+import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.KeybindSetting
 import com.odtheking.odin.clickgui.settings.impl.MapSetting
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.features.impl.render.ClickGUIModule.PanelData
 import dev.cd.adrift.Adrift
 import dev.cd.adrift.utils.Category
-import dev.cd.adrift.utils.paddedMessage
-import com.odtheking.odin.features.Category as OdinCategory
 
 private const val KEYBIND_DESC = "Modify Adrift ClickGUI keybind"
 
@@ -21,6 +20,10 @@ object AdriftClickGUI : Module(
     description = KEYBIND_DESC
 ) {
     val panelData by MapSetting("Panel Data", mutableMapOf<String, PanelData>())
+
+    // hidden, turned off from the chat message
+    private val joinAlertSetting = registerSetting(BooleanSetting("Join alert", true, "").apply { hide() })
+    val joinAlert get() = joinAlertSetting.value
 
     init {
         registerSetting(KeybindSetting("Keybind", InputConstants.UNKNOWN, KEYBIND_DESC).onPress {
@@ -35,22 +38,12 @@ object AdriftClickGUI : Module(
         open()
     }
 
+    fun disableJoinAlert() {
+        joinAlertSetting.value = false
+        config?.save()
+    }
+
     private fun open() = mc.setScreenAndShow(Adrift.clickGUI)
 }
 
-/** Shown in Odin's click GUI to point to [Adrift.clickGUI], has to be registered with Odin's config to show up there. */
-object AdriftHint : Module(
-    "=== Adrift (hover) ===",
-    key = null,
-    category = OdinCategory.SKYBLOCK,
-    description = "To open Adrift GUI: type /ad or /adrift",
-    toggled = true
-) {
-    // left click, stays enabled so it keeps its highlight
-    override fun onDisable() {
-        super.onDisable()
-        paddedMessage("§3Adrift §8»§r §l$description")
-        toggle()
-    }
-}
 //?}
