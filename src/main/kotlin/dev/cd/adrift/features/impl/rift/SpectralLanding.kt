@@ -9,6 +9,7 @@ import com.odtheking.odin.events.core.on
 import com.odtheking.odin.events.core.onReceive
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Color
+import com.odtheking.odin.utils.Color.Companion.withAlpha
 import com.odtheking.odin.utils.render.drawFilledBox
 import com.odtheking.odin.utils.render.drawLine
 import com.odtheking.odin.utils.renderPos
@@ -134,7 +135,7 @@ object SpectralLanding : Module(
 
         on<RenderExtractEvent> {
             if (hops.isEmpty()) return@on
-            val edge = colour.copy().apply { alphaFloat = 1f }
+            val edge = colour.withAlpha(1f)
             for ((id, hop) in hops) {
                 if (hop.hover) continue
                 val sinceLeft = if (hop.leftAt >= 0) tick - hop.leftAt else -1
@@ -142,7 +143,7 @@ object SpectralLanding : Module(
 
                 if (sinceLeft > LINGER_TICKS) continue
                 val land = hop.landing ?: continue
-                val fill = if (hop.refined) colour else colour.copy().apply { alphaFloat *= 0.5f }
+                val fill = if (hop.refined) colour else colour.withAlpha(colour.alphaFloat * 0.5f)
                 val box = AABB(
                     land.x - BOX_HALF_WIDTH, land.y, land.z - BOX_HALF_WIDTH,
                     land.x + BOX_HALF_WIDTH, land.y + BOX_HEIGHT, land.z + BOX_HALF_WIDTH
@@ -181,7 +182,7 @@ object SpectralLanding : Module(
         val fade = if (sinceLeft <= LINGER_TICKS) 1f
         else 1f - (sinceLeft - LINGER_TICKS).toFloat() / (TRAIL_TICKS - LINGER_TICKS)
         if (fade <= 0f) return
-        val trailColour = colour.copy().apply { alphaFloat = fade }
+        val trailColour = colour.withAlpha(fade)
         drawLine(hop.trail, trailColour, true, 3f)
     }
 

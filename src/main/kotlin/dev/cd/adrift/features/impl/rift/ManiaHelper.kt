@@ -19,6 +19,8 @@ import com.odtheking.odin.utils.render.text
 import com.odtheking.odin.utils.skyblock.Island
 import com.odtheking.odin.utils.skyblock.LocationUtils
 import dev.cd.adrift.utils.Category
+//? if >=26.3
+import dev.cd.adrift.utils.HUD
 import dev.cd.adrift.utils.RenderUtils.tintBoxes
 import dev.cd.adrift.utils.SlayerUtils
 import net.fabricmc.loader.api.FabricLoader

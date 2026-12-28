@@ -17,6 +17,8 @@ import com.odtheking.odin.utils.render.text
 import com.odtheking.odin.utils.sendCommand
 import dev.cd.adrift.events.SlayerEvent
 import dev.cd.adrift.utils.Category
+//? if >=26.3
+import dev.cd.adrift.utils.HUD
 import dev.cd.adrift.utils.SlayerUtils
 import dev.cd.adrift.utils.adriftMessage
 import net.minecraft.ChatFormatting

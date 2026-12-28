@@ -22,6 +22,8 @@ import com.odtheking.odin.utils.texture
 import dev.cd.adrift.events.SlayerEvent
 import dev.cd.adrift.features.impl.rift.BossHudText.Part
 import dev.cd.adrift.utils.Category
+//? if >=26.3
+import dev.cd.adrift.utils.HUD
 import dev.cd.adrift.utils.RenderUtils.drawFilledQuad
 import dev.cd.adrift.utils.SlayerUtils
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents
@@ -64,7 +66,10 @@ object VampireHelper : Module(
     private val twinclawsAlertText = Component.literal("§6§lTWINCLAWS!")
 
     // defaults put it where the old fixed title was on a 1080p screen at gui scale 4
-    private val twinclawsAlert by HUD("Twinclaws Alert", desc = "Alert when Twinclaws spawn", x = 138, y = 99, scale = 3f) { example ->
+    //? if >=26.3 {
+    private val twinclawsAlert by HUD("Twinclaws Alert", desc = "Alert when Twinclaws spawn", x = 0.5f, y = 0.43f, scale = 3f) { example ->
+    //?} else
+    //private val twinclawsAlert by HUD("Twinclaws Alert", desc = "Alert when Twinclaws spawn", x = 138, y = 99, scale = 3f) { example ->
         if (!example && twinclawsAlertUntil <= System.currentTimeMillis()) return@HUD 0 to 0
 
         val width = mc.font.width(twinclawsAlertText)

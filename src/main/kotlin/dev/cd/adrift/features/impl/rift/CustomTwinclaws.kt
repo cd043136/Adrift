@@ -10,6 +10,7 @@ import com.odtheking.odin.events.core.on
 import com.odtheking.odin.events.core.onReceive
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Color
+import com.odtheking.odin.utils.Color.Companion.withAlpha
 import com.odtheking.odin.utils.render.drawLine
 import com.odtheking.odin.utils.renderPos
 import com.odtheking.odin.utils.skyblock.Island
@@ -237,7 +238,7 @@ object CustomTwinclaws : Module(
             drawQuads(quads, colour, depth = true)
 
             val width = lineWidth.toFloat()
-            val edge = colour.copy().apply { alphaFloat = 1f }
+            val edge = colour.withAlpha(1f)
             for (rings in shapes) for (j in 0 until 4) drawLine(rings.map { it[j] }, edge, true, width)
         }
     }

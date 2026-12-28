@@ -8,6 +8,7 @@ import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Color
+import com.odtheking.odin.utils.Color.Companion.withAlpha
 import com.odtheking.odin.utils.render.drawLine
 import com.odtheking.odin.utils.render.drawText
 import com.odtheking.odin.utils.skyblock.Island
@@ -77,7 +78,7 @@ object ResurrectAlert : Module(
             val camera = mc.gameRenderer.mainCamera()
             val forward = camera.forwardVector()
             val cam = camera.position().add(forward.x() * 0.5, forward.y() * 0.5, forward.z() * 0.5)
-            val line = colour.copy().apply { alphaFloat = 1f }
+            val line = colour.withAlpha(1f)
             val remaining = max(0L, resurrectEnd - tick)
             val seconds = remaining / 20.0
             val label = (if (remaining <= 20) "§c" else "§e") + "%.2fs".format(seconds)

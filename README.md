@@ -8,7 +8,7 @@ Odin addon focused mainly on Rift & vampire slayer features. Modrinth link: http
 |-----------|--------|
 | ~~26.1~~ (deprecated)      | ~~0.3.4+~~ |
 | 26.2      | 0.3.6+ |
-| 26.3      | 0.4.0+ |
+| 26.3      | 0.4.2+ |
 
 ## Features
 
