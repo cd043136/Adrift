@@ -6,10 +6,9 @@ import com.odtheking.odin.events.TickEvent
 import com.odtheking.odin.events.core.EventBus
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
-import com.odtheking.odin.utils.modMessage
 import dev.cd.adrift.utils.Category
+import dev.cd.adrift.utils.paddedMessage
 import net.fabricmc.loader.api.FabricLoader
-import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
@@ -108,12 +107,7 @@ object AdriftModule : Module(
                 .withHoverEvent(HoverEvent.ShowText(Component.literal("§7$url")))
         }
 
-        val rule = Component.literal(" ".repeat(64)).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.STRIKETHROUGH)
-        val message = Component.literal(" \n")
-            .append(rule).append("\n \n")
-            .append("§3Adrift §8»§r §7Update available: §c$currentVersion §7→ §a$latest ").append(link)
-            .append("\n \n").append(rule).append("\n ")
-        modMessage(message, "")
+        paddedMessage(Component.literal("§3Adrift §8»§r §7Update available: §c$currentVersion §7→ §a$latest ").append(link))
     }
 
     private fun compareVersions(a: String, b: String): Int {

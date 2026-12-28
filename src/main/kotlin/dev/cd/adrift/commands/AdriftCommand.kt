@@ -2,13 +2,16 @@ package dev.cd.adrift.commands
 
 import com.github.stivais.commodore.Commodore
 import com.github.stivais.commodore.utils.GreedyString
+import com.odtheking.odin.OdinMod.mc
 import com.odtheking.odin.utils.modMessage
+import dev.cd.adrift.Adrift
 
 // Commands are handled via https://github.com/Stivais/Commodore
 val adriftCommand = Commodore("adrift", "ad") {
 
     runs {
-        modMessage("Adrift command executed")
+        // delayed, closing the chat would close the GUI too
+        mc.schedule { mc.setScreenAndShow(Adrift.clickGUI) }
     }
 
     runs { greedy: GreedyString ->

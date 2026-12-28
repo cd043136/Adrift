@@ -10,6 +10,8 @@ Odin addon focused mainly on Rift & vampire slayer features. Modrinth link: http
 | 26.2      | 0.3.6+ |
 | 26.3      | 0.4.2+ |
 
+On 26.3, open the settings with `/adrift` or `/ad`. Odin's click GUI no longer shows addon modules. You can also set a keybind under `Adrift ClickGUI`.
+
 ## Features
 
 <details>
