@@ -4,7 +4,7 @@ mod.id = "adrift"
 mod.name = "Adrift"
 mod.description = "Rift addon for Odin"
 mod.flavor = "odinver" # build/libs/<flavor>/, differs per branch
-mod.version = "0.0.5"
+mod.version = "0.0.6"
 
 deps.devauth = "1.2.2"
 deps.commodore = "1.0.1"
