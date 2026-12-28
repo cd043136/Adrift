@@ -2,6 +2,8 @@ package dev.cd.adrift.features.impl.rift
 
 //? if >=26.3 {
 import com.mojang.blaze3d.platform.InputConstants
+import com.odtheking.odin.clickgui.HudManager
+import com.odtheking.odin.clickgui.settings.impl.ActionSetting
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.clickgui.settings.impl.KeybindSetting
 import com.odtheking.odin.clickgui.settings.impl.MapSetting
@@ -28,6 +30,9 @@ object AdriftClickGUI : Module(
     init {
         registerSetting(KeybindSetting("Keybind", InputConstants.UNKNOWN, KEYBIND_DESC).onPress {
             open()
+        })
+        registerSetting(ActionSetting("Open HUD Editor", "Opens the HUD editor when clicked.") {
+            mc.setScreenAndShow(HudManager) // same as /odin edithud
         })
     }
 
