@@ -33,6 +33,13 @@ Announce when you reach specific mania phase(s), useful for lootsharing
 </details>
 
 <details>
+<summary>Frozille Helper</summary>
+
+### Frozille Helper
+- Highlights the ice cage a Frozille traps itself in, so it stands out from the ice around it
+</details>
+
+<details>
 <summary>Health Warning</summary>
 
 ### Health Warning

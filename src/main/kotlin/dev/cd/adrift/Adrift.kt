@@ -17,6 +17,7 @@ import dev.cd.adrift.features.impl.rift.BeaconSoul
 import dev.cd.adrift.features.impl.rift.BossHighlight
 import dev.cd.adrift.features.impl.rift.ClotgoyleTracer
 import dev.cd.adrift.features.impl.rift.CustomTwinclaws
+import dev.cd.adrift.features.impl.rift.FrozilleHelper
 import dev.cd.adrift.features.impl.rift.HealthWarning
 import dev.cd.adrift.features.impl.rift.ManiaHelper
 import dev.cd.adrift.features.impl.rift.ResurrectAlert
@@ -53,7 +54,8 @@ object Adrift : ClientModInitializer {
         CustomTwinclaws,
         SpectralLanding,
         ResurrectAlert,
-        ScribeHelper
+        ScribeHelper,
+        FrozilleHelper
     )
 
     //? if >=26.3 {
